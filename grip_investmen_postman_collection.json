@@ -1,0 +1,526 @@
+{
+  "info": {
+    "name": "Grip Investment API",
+    "_postman_id": "12345678-abcd-1234-abcd-1234567890ab",
+    "description": "Postman collection for Grip Investment Platform API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Root",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "Auth - Signup",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type","value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"Password123!\",\n  \"riskAppetite\": \"LOW\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/auth/signup",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","auth","signup"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type","value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"Password123!\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/auth/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","auth","login"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Password Feedback",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type","value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"password\": \"Password123!\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/auth/password-feedback",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","auth","password-feedback"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Forgot Password",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type","value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"john@example.com\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/auth/forgot-password",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","auth","forgot-password"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Reset Password",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type","value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"<RESET_TOKEN>\",\n  \"newPassword\": \"NewPassword123!\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/auth/reset-password",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","auth","reset-password"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Profile",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization","value": "Bearer <JWT_TOKEN>"}],
+        "url": {
+          "raw": "http://localhost:3001/api/auth/profile",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","auth","profile"]
+        }
+      }
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/api/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","health"]
+        }
+      }
+    },
+     {
+      "name": "Health Check - Basic",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/api/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","health"]
+        }
+      }
+    },
+    {
+      "name": "Health Check - Detailed (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <JWT_TOKEN>",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3001/api/health/detailed",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","health","detailed"]
+        }
+      }
+    },
+    {
+      "name": "Get My Investments",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization","value": "Bearer <JWT_TOKEN>","type": "text"}],
+        "url": {
+          "raw": "http://localhost:3001/api/investments/my-investments?status=ACTIVE&page=1&limit=10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","investments","my-investments"],
+          "query": [
+            {"key":"status","value":"ACTIVE"},
+            {"key":"page","value":"1"},
+            {"key":"limit","value":"10"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Single Investment",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization","value": "Bearer <JWT_TOKEN>","type": "text"}],
+        "url": {
+          "raw": "http://localhost:3001/api/investments/<INVESTMENT_ID>",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","investments","<INVESTMENT_ID>"]
+        }
+      }
+    },
+    {
+      "name": "Create Investment",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Authorization","value": "Bearer <JWT_TOKEN>","type": "text"},{"key":"Content-Type","value":"application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": \"<PRODUCT_ID>\",\n  \"amount\": 10000\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/investments",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","investments"]
+        }
+      }
+    },
+    {
+      "name": "Update Investment (Cancel)",
+      "request": {
+        "method": "PATCH",
+        "header": [{"key": "Authorization","value": "Bearer <JWT_TOKEN>","type": "text"},{"key":"Content-Type","value":"application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"CANCELLED\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/investments/<INVESTMENT_ID>",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","investments","<INVESTMENT_ID>"]
+        }
+      }
+    },
+    {
+      "name": "Portfolio Insights (AI)",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization","value": "Bearer <JWT_TOKEN>","type": "text"}],
+        "url": {
+          "raw": "http://localhost:3001/api/investments/portfolio/insights",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","investments","portfolio","insights"]
+        }
+      }
+    },
+    {
+      "name": "Portfolio Performance",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization","value": "Bearer <JWT_TOKEN>","type": "text"}],
+        "url": {
+          "raw": "http://localhost:3001/api/investments/portfolio/performance?period=6",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","investments","portfolio","performance"],
+          "query": [{"key":"period","value":"6"}]
+        }
+      }
+    },
+    {
+      "name": "Admin - Get All Investments",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization","value": "Bearer <ADMIN_JWT_TOKEN>","type": "text"}],
+        "url": {
+          "raw": "http://localhost:3001/api/investments/admin/all?status=ACTIVE&page=1&limit=10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","investments","admin","all"],
+          "query": [
+            {"key":"status","value":"ACTIVE"},
+            {"key":"page","value":"1"},
+            {"key":"limit","value":"10"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get All Products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/api/products?type=EQUITY&riskLevel=HIGH&page=1&limit=10&sortBy=createdAt&sortOrder=desc",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","products"],
+          "query": [
+            {"key":"type","value":"EQUITY"},
+            {"key":"riskLevel","value":"HIGH"},
+            {"key":"page","value":"1"},
+            {"key":"limit","value":"10"},
+            {"key":"sortBy","value":"createdAt"},
+            {"key":"sortOrder","value":"desc"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Single Product",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/api/products/<PRODUCT_ID>",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","products","<PRODUCT_ID>"]
+        }
+      }
+    },
+    {
+      "name": "Create Product (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Authorization","value": "Bearer <ADMIN_JWT_TOKEN>","type":"text"},
+          {"key": "Content-Type","value": "application/json"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"High Yield Equity Fund\",\n  \"investmentType\": \"EQUITY\",\n  \"tenureMonths\": 12,\n  \"annualYield\": 15,\n  \"riskLevel\": \"HIGH\",\n  \"minInvestment\": 5000,\n  \"maxInvestment\": 500000\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/products",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","products"]
+        }
+      }
+    },
+    {
+      "name": "Update Product (Admin)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {"key": "Authorization","value": "Bearer <ADMIN_JWT_TOKEN>","type":"text"},
+          {"key": "Content-Type","value": "application/json"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"annualYield\": 16,\n  \"tenureMonths\": 18\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/products/<PRODUCT_ID>",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","products","<PRODUCT_ID>"]
+        }
+      }
+    },
+    {
+      "name": "Delete Product (Admin)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {"key": "Authorization","value": "Bearer <ADMIN_JWT_TOKEN>","type":"text"}
+        ],
+        "url": {
+          "raw": "http://localhost:3001/api/products/<PRODUCT_ID>",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","products","<PRODUCT_ID>"]
+        }
+      }
+    },
+    {
+      "name": "Get Product Recommendations for User",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key": "Authorization","value": "Bearer <JWT_TOKEN>","type":"text"}
+        ],
+        "url": {
+          "raw": "http://localhost:3001/api/products/recommendations/<USER_ID>",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","products","recommendations","<USER_ID>"]
+        }
+      }
+    },
+    {
+      "name": "Get Product Statistics (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key": "Authorization","value": "Bearer <ADMIN_JWT_TOKEN>","type":"text"}
+        ],
+        "url": {
+          "raw": "http://localhost:3001/api/products/admin/statistics",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","products","admin","statistics"]
+        }
+      }
+    },
+    {
+      "name": "Get My Logs",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key": "Authorization","value": "Bearer <JWT_TOKEN>","type":"text"}
+        ],
+        "url": {
+          "raw": "http://localhost:3001/api/logs/my-logs?page=1&limit=10&statusCode=200&method=GET&startDate=2025-01-01&endDate=2025-01-31",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","logs","my-logs"],
+          "query": [
+            {"key":"page","value":"1"},
+            {"key":"limit","value":"10"},
+            {"key":"statusCode","value":"200"},
+            {"key":"method","value":"GET"},
+            {"key":"startDate","value":"2025-01-01"},
+            {"key":"endDate","value":"2025-01-31"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Logs by Email (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key": "Authorization","value": "Bearer <ADMIN_JWT_TOKEN>","type":"text"}
+        ],
+        "url": {
+          "raw": "http://localhost:3001/api/logs/by-email/admin@example.com?page=1&limit=10&statusCode=400",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","logs","by-email","admin@example.com"],
+          "query": [
+            {"key":"page","value":"1"},
+            {"key":"limit","value":"10"},
+            {"key":"statusCode","value":"400"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Error Summary with AI",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key": "Authorization","value": "Bearer <JWT_TOKEN>","type":"text"}
+        ],
+        "url": {
+          "raw": "http://localhost:3001/api/logs/error-summary?days=30",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","logs","error-summary"],
+          "query": [
+            {"key":"days","value":"30"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Transaction Statistics",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key": "Authorization","value": "Bearer <JWT_TOKEN>","type":"text"}
+        ],
+        "url": {
+          "raw": "http://localhost:3001/api/logs/statistics?days=30",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","logs","statistics"],
+          "query": [
+            {"key":"days","value":"30"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get All Transaction Logs (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key": "Authorization","value": "Bearer <ADMIN_JWT_TOKEN>","type":"text"}
+        ],
+        "url": {
+          "raw": "http://localhost:3001/api/logs/admin/all?page=1&limit=10&statusCode=400&method=POST",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api","logs","admin","all"],
+          "query": [
+            {"key":"page","value":"1"},
+            {"key":"limit","value":"10"},
+            {"key":"statusCode","value":"400"},
+            {"key":"method","value":"POST"}
+          ]
+        }
+      }
+    }
+  ]
+}
+
+
